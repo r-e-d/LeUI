@@ -1,6 +1,17 @@
 BACKUP ~LeUI/backup~
 AUTHOR ~lefreut~
 VERSION ~4.9.1~
+ALWAYS
+	// BG2:EE 2.7 renamed the UI string function t() to getUiString(), so every
+	// t() call in UI.menu resolves to nil and its label renders blank. Restore
+	// the alias. Guarded: applied only where util.lua defines getUiString
+	// (2.7+), and never twice. Same workaround as Argent77's
+	// A7-HiddenGameplayOptions v5.1.
+	APPEND ~util.lua~ ~%WNL%-- Compatibility hack for UI mods%WNL%t = getUiString~
+		IF ~\bfunction[ %TAB%]+getUiString(~
+		UNLESS ~\bt[ %TAB%]*=[ %TAB%]*getUiString\b~
+END
+
 LANGUAGE
 	~English~ ~en_US~ ~LeUI/lang/en_US/setup.tra~
 
