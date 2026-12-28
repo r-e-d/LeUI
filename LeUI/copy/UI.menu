@@ -11977,7 +11977,7 @@ menu
 				store.spellText = ''
 			elseif spell.valid == 1 and spell.value <= game:GetPartyGold() then
 				storeScreen:SelectSpellItem(healingSpellsVar - 1,  true)
-				if store.spell[healingSpellsVar].valid == 0 then
+				if store.healingSpells[healingSpellsVar].valid == 0 then
 					storeScreen:SelectSpellItem(healingSpellsVar - 1,  false)
 					store.spellText = ''
 				end
@@ -11995,7 +11995,7 @@ menu
 		bam GUIOSTUM
 		text "BUY_BUTTON"
 		text style "button"
-		clickable lua "storeScreen:GetSpellCost() > 0"
+		clickable lua "storeScreen:GetSpellCost() >= 0"
 		action
 		"
 			storeScreen:OnBuySpellButtonClick()
